@@ -15,9 +15,9 @@ typedef struct Fsm   Fsm;
 struct State {
     const char* name;
     State*      parent;
-    Result    (*handle)(Fsm* fsm, Event e);
-    void      (*entry)();
-    void      (*exit)();
+    Result    (*handle)(State* me, Fsm* fsm, Event e);
+    void      (*entry)(State* me, Fsm* fsm);
+    void      (*exit)(State* me, Fsm* fsm);
     void*       ctx;   /* 存放该状态的私有数据（如 hp） */
 };
 
